@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <header class="app-header">
+        <h1>Expense Tracker</h1>
+        <div class="totals">
+            <div class="total-card">
+                <div class="label">This Week</div>
+                <div class="value" id="totalWeek">₹0</div>
+            </div>
+            <div class="total-card">
+                <div class="label">This Month</div>
+                <div class="value" id="totalMonth">₹0</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="controls">
+            <form id="expenseForm" class="expense-form">
+                <input type="date" id="date" required>
+                <select id="category" required>
+                    <option value="">Category</option>
+                    <option>Fuel</option>
+                    <option>Food</option>
+                    <option>Travel</option>
+                    <option>Bills</option>
+                    <option>Shopping</option>
+                    <option>Other</option>
+                </select>
+                <input type="number" id="amount" step="0.01" min="0" placeholder="Amount" required>
+                <input type="text" id="note" placeholder="Note (optional)">
+                <button type="submit">Add</button>
+            </form>
+
+            <div class="filters">
+                <button data-range="week" class="range-btn">This Week</button>
+                <button data-range="month" class="range-btn active">This Month</button>
+                <button data-range="all" class="range-btn">All</button>
+                <div class="spacer"></div>
+                <button id="exportCsv">Export CSV</button>
+                <button id="clearAll" class="danger">Clear All</button>
+            </div>
+        </section>
+
+        <section class="table-wrap">
+            <table id="expenseTable">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Category</th>
+                        <th class="number">Amount</th>
+                        <th>Note</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+            <div id="emptyState" class="empty-state" hidden>No expenses yet. Add your first above.</div>
+        </section>
+
+        <section class="charts">
+            <div class="chart-card">
+                <h3>Week (Mon–Sun)</h3>
+                <canvas id="weekChart" height="140"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>This Month by Category</h3>
+                <canvas id="monthChart" height="140"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+
+
